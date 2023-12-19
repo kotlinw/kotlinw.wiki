@@ -85,7 +85,7 @@ _module_ `AllServices` as well.
 
 #### Component scan and component classes
 
-A _component class_ is a normal Kotlin class annotated with `@Component`:
+A _component class_ is another type of _component_, it is a normal Kotlin class annotated with `@Component`:
 
 ```kotlin
 interface Multiplicator {
@@ -100,9 +100,9 @@ class MultiplicatorImpl : Multiplicator {
 }
 ```
 
-_Component classes_ are made part of a module by declaring them in the same `package` (or in a sub-`package`) as the
-_module_ declaration, and indicating that the _module_ should search for _component classes_ with the
-annotation `@ComponentScan`:
+_Component classes_ are made part of a _module_ by declaring them in the same `package` (or in a sub-`package`) as the
+_module_ declaration, and indicating with the annotation `@ComponentScan` that the _module_ should look for _component
+classes_:
 
 ```kotlin
 @Module
@@ -172,26 +172,26 @@ Dependencies are resolved by normal Kotlin type compatibility checks, generics a
 
 ```kotlin
 
-interface ResourceLoader<in T: Any> {
-    
+interface ResourceLoader<in T : Any> {
+
     fun read(location: T): ByteArray
 }
 
 @Component
-class ClasspathResourceLoader: ResourceLoader<ClasspathPath> {
-  ...
+class ClasspathResourceLoader : ResourceLoader<ClasspathPath> {
+    ...
 }
 
 @Component
-class FileSystemResourceLoader: ResourceLoader<FileSystemPath> {
-  ...
+class FileSystemResourceLoader : ResourceLoader<FileSystemPath> {
+    ...
 }
 
 @Component
 class SomeComponent(
     private val resourceLoaders: List<ResourceLoader<*>>
 ) {
-    
+
     init {
         require(resourceLoaders.size == 2)
     }

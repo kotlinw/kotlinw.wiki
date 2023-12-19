@@ -207,3 +207,7 @@ class SomeComponent(
 #### Creating scope instances
 
 #### External components
+
+#### Component lifecycle
+
+#### Child scopes

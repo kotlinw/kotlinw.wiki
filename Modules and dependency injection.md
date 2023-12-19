@@ -160,7 +160,7 @@ class MultiplyBy10Impl(
 Dependencies are resolved at compile-time by looking for available _components_ with matching _component type_. If a
 dependency cannot be satisfied then a compilation error is raised.
 
-A _dependency_ can be one of the following kinds:
+A dependency can be one of the following kinds:
 
 - single-value, required: defined by a non-`List` non-nullable type, like `adder: Adder`
 - single-value, optional: defined by a non-`List` nullable type, like `adder: Adder?`
@@ -193,7 +193,7 @@ class SomeComponent(
 ) {
 
     init {
-        require(resourceLoaders.size == 2)
+        require(resourceLoaders.size >= 2)
     }
 }
 ```

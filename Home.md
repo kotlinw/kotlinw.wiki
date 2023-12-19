@@ -1,3 +1,3 @@
-# KotlinW documentation
+KotlinW documentation
 
-[Modules and dependency injection](Modules%20and%20dependency%20injection.md)
+[Modules and dependency injection](Modules-and-dependency-injection.md)

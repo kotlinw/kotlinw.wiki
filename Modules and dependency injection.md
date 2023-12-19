@@ -25,27 +25,29 @@ The core building blocks of the KotlinW DI system:
 
 ## Usage
 
-### Implementing components
+### Modules and components
+
+#### Implementing components
 
 _Component_ implementations are normal Kotlin classes.
-It is recommended (but not required) for every _component_ to implement at least 1 interface as it decouples the
-_component_ implementation and the _component type_.
+It is recommended (but not required) for every _component_ to implement at least 1 `interface` as it decouples the
+_component_'s implementation and its API.
 
 ```kotlin
-// Component interface
-interface Calculator {
+// Component API
+interface Adder {
 
     fun add(a: Int, b: Int): Int
 }
 
 // Component implementation
-class CalculatorImpl : Calculator {
+class AdderImpl : Adder {
 
     override fun add(a: Int, b: Int): Int = a + b
 }
 ```
 
-### Modules
+#### Modules and inline components
 
 A _module_ is defined by a class annotated with `@Module`:
 
@@ -55,29 +57,146 @@ class Services
 ```
 
 The above class defines an empty _module_ containing no _components_. \
-To define an _inline component_ in the module a method should be added annotated with `@Component`:
+To define an _inline component_ in the _module_ a method should be added annotated with `@Component`:
 
 ```kotlin
 @Module
-class Services {
+class MathServices {
 
     @Component
-    fun calculator(): Calculator = CalculatorImpl()
+    fun adder(): Adder = AdderImpl()
 }
 ```
 
-The above _component_'s _component type_ is `Calculator`, other _components_ can reference it by this type.\
-The
-_implementation type_ (`CalculatorImpl`) is not known by other _components_ or any other part of the DI system, it is an
-implementation detail of the `calculator` _component_.
+The above _component_'s _component type_ is the return type of the method, `Adder`. Other _components_ can
+reference it by this type as a dependency.\
+The _implementation type_ (`AdderImpl`) is not known by other _components_ or any other part of the DI system, it
+is an implementation detail of the `adder` _component_.
 
-### Components
+A _module_ can optionally import other _modules_:
 
-There are 3 types of components:
+```kotlin
+@Module(importModules = [MathServices::class, HttpServices::class, EmailServices::class])
+class AllServices
+```
 
-- _inline components_ defined in _modules_
-- _component classes_ defined as a normal class
-- _external components_ provided as input when creating a _scope_ instance
+By importing other _modules_, the _components_ defined in these _modules_ will be available for the consumers of
+_module_ `AllServices` as well.
+
+#### Component scan and component classes
+
+A _component class_ is a normal Kotlin class annotated with `@Component`:
+
+```kotlin
+interface Multiplicator {
+
+    fun multiply(a: Int, b: Int): Int
+}
+
+@Component
+class MultiplicatorImpl : Multiplicator {
+
+    override fun multiply(a: Int, b: Int): Int = a * b
+}
+```
+
+_Component classes_ are made part of a module by declaring them in the same `package` (or in a sub-`package`) as the
+_module_ declaration, and indicating that the _module_ should search for _component classes_ with the
+annotation `@ComponentScan`:
+
+```kotlin
+@Module
+@ComponentScan
+class MathServices {
+    ...
+}
+```
+
+#### Component dependencies
+
+_Components_ may use the functionalities of other _components_, these are called the _component_'s dependencies.
+
+Dependencies of _inline components_ are defined by the parameters of the _component_ definition method:
+
+```kotlin
+interface MultiplyBy2 {
+
+    fun multiplyBy2(value: Int): Int
+}
+
+@Module
+@ComponentScan
+class MathServices {
+
+    @Component
+    fun adder(): Adder = AdderImpl()
+
+    @Component
+    fun multiplyBy2(adder: Adder): MultiplyBy2 =
+        object : MultiplyBy2 {
+
+            override fun multiplyBy2(value: Int): Int = adder(value, value)
+        }
+}
+```
+
+Dependencies of _component classes_ are defined by parameters of their primary constructor:
+
+```kotlin
+interface MultiplyBy10 {
+
+    fun multiplyBy10(value: Int): Int
+}
+
+@Component
+class MultiplyBy10Impl(
+    private val multiplicator: Multiplicator
+) : MultiplyBy10 {
+
+    override fun multiplyBy10(value: Int): Int = multiplicator.multiply(value, 10)
+}
+```
+
+Dependencies are resolved at compile-time by looking for available _components_ with matching _component type_. If a
+dependency cannot be satisfied then a compilation error is raised.
+
+A _dependency_ can be one of the following kinds:
+
+- single-value, required: defined by a non-`List` non-nullable type, like `adder: Adder`
+- single-value, optional: defined by a non-`List` nullable type, like `adder: Adder?`
+- multi-value, optional: defined by a `List` of the requested _component types_, like `adders: List<Adder>`
+- multi-value, required: like the "multi-value, optional" but the compiler enforces that at least one instance of the
+  required _component_ exists
+
+Dependencies are resolved by normal Kotlin type compatibility checks, generics are supported as well:
+
+```kotlin
+
+interface ResourceLoader<in T: Any> {
+    
+    fun read(location: T): ByteArray
+}
+
+@Component
+class ClasspathResourceLoader: ResourceLoader<ClasspathPath> {
+  ...
+}
+
+@Component
+class FileSystemResourceLoader: ResourceLoader<FileSystemPath> {
+  ...
+}
+
+@Component
+class SomeComponent(
+    private val resourceLoaders: List<ResourceLoader<*>>
+) {
+    
+    init {
+        require(resourceLoaders.size == 2)
+    }
+}
+```
 
 ### Scopes
 

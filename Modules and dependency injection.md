@@ -114,7 +114,7 @@ class MathServices {
 
 #### Component dependencies
 
-_Components_ may use the functionalities of other _components_, these are called the _component_'s dependencies.
+_Components_ may use the functionalities of other _components_, these are the dependencies of the _component_.
 
 Dependencies of _inline components_ are defined by the parameters of the _component_ definition method:
 

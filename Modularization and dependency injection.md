@@ -1,11 +1,10 @@
 [⬅ Back](Home)
 
-Modules and dependency injection
+Modularization and dependency injection
 
 ## Overview
 
-KotlinwW modules are built on a statically defined module system. \
-The core implementation is compile-time, based on KSP.
+The _KotlinwW modularization libraries_ implement an opinionated statically defined module system, using a KSP-based compile-time implementation.
 
 ## Concepts
 
@@ -46,6 +45,8 @@ class AdderImpl : Adder {
     override fun add(a: Int, b: Int): Int = a + b
 }
 ```
+
+_Component instances_ are always singletons.
 
 #### Modules and inline components
 

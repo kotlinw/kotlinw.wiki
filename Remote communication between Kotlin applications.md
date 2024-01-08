@@ -12,6 +12,12 @@ The _KotlinW remoting libraries_ contain an opinionated multi-platform remote co
 
 Because of the used technologies it is strictly Kotlin-specific.
 
+## Features
+
+- Highly type-safe remoting implementation
+- multi-platform
+- built on high quality libraries
+
 ## Concepts
 
 The first step is to specify the _remote interface_ describing the contract of the remote call.
@@ -26,8 +32,18 @@ interface HelloService {
 }
 ```
 
-> [!NOTE]
-> The _remote interface_ must have a `companion object` until [KT-11968](https://youtrack.jetbrains.com/issue/KT-11968/Research-and-prototype-namespace-based-solution-for-statics-and-static-extensions) is implemented.
+The _remote host_ should expose an endpoint implementing the _remote service_:
+
+```kotlin
+
+
+```
+
+The _remote client_ can call the _remote service_ exposed be the _remote host_:
+
+```kotlin
+
+```
 
 ## Setup
 
@@ -35,3 +51,7 @@ interface HelloService {
 
 ### Defining _remote interfaces_
 
+A _remote interface
+
+> [!NOTE]
+> The _remote interface_ must have a `companion object` until [KT-11968](https://youtrack.jetbrains.com/issue/KT-11968/Research-and-prototype-namespace-based-solution-for-statics-and-static-extensions) is implemented.

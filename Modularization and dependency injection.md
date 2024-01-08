@@ -4,7 +4,8 @@ Modularization and dependency injection
 
 ## Overview
 
-The _KotlinwW modularization libraries_ implement an opinionated statically defined module system, using a KSP-based compile-time implementation.
+The _KotlinwW modularization libraries_ implement an opinionated multi-platform statically defined module system, using
+a [KSP](https://kotlinlang.org/docs/ksp-overview.html)-based compile-time implementation.
 
 ## Concepts
 

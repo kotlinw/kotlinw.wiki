@@ -62,7 +62,5 @@ The _remote client_ can call the _remote service_ exposed be the _remote host_:
 
 ### Defining _remote interfaces_
 
-A _remote interface
-
 > [!NOTE]
 > The _remote interface_ must have a `companion object` until [KT-11968](https://youtrack.jetbrains.com/issue/KT-11968/Research-and-prototype-namespace-based-solution-for-statics-and-static-extensions) is implemented.

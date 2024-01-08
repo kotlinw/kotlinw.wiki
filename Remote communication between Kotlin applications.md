@@ -10,4 +10,4 @@ The _KotlinW remoting libraries_ contain an opinionated multi-platform remote co
 - [kotlinx-serialization](https://github.com/Kotlin/kotlinx.serialization)
 - [ktor](https://ktor.io/)
 
-Because of the used Kotlin-specific technologies, it is strictly Kotlin-specific.
+Because of the used technologies it is strictly Kotlin-specific.

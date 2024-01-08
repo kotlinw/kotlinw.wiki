@@ -1,6 +1,6 @@
 [⬅ Back](Home)
 
-Modularization and dependency injection
+# Modularization and dependency injection
 
 ## Overview
 

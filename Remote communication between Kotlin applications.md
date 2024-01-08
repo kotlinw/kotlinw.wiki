@@ -6,7 +6,7 @@ Remoting between Kotlin applications
 
 The _KotlinW remoting libraries_ contain an opinionated multi-platform remote communication implementation based on
 
-- [generating boilerplate code using KSP](https://kotlinlang.org/docs/ksp-overview.html)
+- generating boilerplate code using [KSP](https://kotlinlang.org/docs/ksp-overview.html)
 - [kotlinx-serialization](https://github.com/Kotlin/kotlinx.serialization)
 - [ktor](https://ktor.io/)
 

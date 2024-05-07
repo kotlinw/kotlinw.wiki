@@ -4,8 +4,8 @@
 
 ## Overview
 
-The _KotlinwW modularization libraries_ implement an opinionated multi-platform statically defined module system, using
-a [KSP](https://kotlinlang.org/docs/ksp-overview.html)-based compile-time implementation.
+The _KotlinW modularization libraries_ implement an opinionated multi-platform, statically typed module system.
+All building blocks are defined with Kotlin code elements, which are processed by a [KSP](https://kotlinlang.org/docs/ksp-overview.html) processor at compilation time.
 
 ## Concepts
 

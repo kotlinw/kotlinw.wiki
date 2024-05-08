@@ -19,7 +19,7 @@ The core building blocks of the KotlinW DI system:
 - A _scope_ is a statically defined collection of _modules_ (and optionally _components_ from other sources).
 - A _container_ is a collection of _scope_ definitions.
 - A _scope instance_ is a runtime representation of a _scope_. It contains _component instances_, manages their
-  lifecycle and can be used to query the available _components_ by the _components' type_.
+  lifecycle and can be used to query the available _component instances_ by their _component type_.
 
 ## Setup
 

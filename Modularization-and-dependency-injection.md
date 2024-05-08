@@ -7,21 +7,24 @@
 The _KotlinW modularization libraries_ implement an opinionated multi-platform, statically typed module system.
 All building blocks are defined with Kotlin code elements, which are processed by a [KSP](https://kotlinlang.org/docs/ksp-overview.html) processor at compilation time.
 
-## Concepts
+### Setup
+
+### Concepts
 
 The core building blocks of the KotlinW DI system:
 
-- A _component_ is a compile-time definition describing how to create a _component instance_ at runtime to perform a
-  well-defined task. _Components_ usually use the functionalities of other _components_, their _dependencies_. These
-  _dependencies_ are usually fulfilled automatically by the dependency injection (DI) framework, based on the
-  _dependency definition_.
+- A _component instance_ is a runtime object implementing a specific set of functionalities, and performing well-defined tasks.
+- A _component_ is a compile-time definition describing how to create a _component instance_ at runtime. 
+- _Component instances_ usually use the functionalities of other _component instances_, their _dependencies_.
+  These _dependencies_ are usually fulfilled automatically by the dependency injection (DI) framework, based on
+  _dependency definitions_.
 - A _module_ is a statically defined collection of _components_.
-- A _scope_ is a statically defined collection of _modules_ (and optionally _components_ from other sources).
+- A _scope_ is a statically defined collection of _modules_ and other related functionalities.
 - A _container_ is a collection of _scope_ definitions.
 - A _scope instance_ is a runtime representation of a _scope_. It contains _component instances_, manages their
-  lifecycle and can be used to query the available _component instances_ by their _component type_.
+  lifecycle, and can be used to query the available _component instances_ by their _component type_.
 
-## Setup
+### Simple example
 
 ## Usage
 
